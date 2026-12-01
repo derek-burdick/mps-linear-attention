@@ -340,7 +340,14 @@ static bool ensure_library() {
     NSString* src = KERNEL_SOURCE ?: [NSString stringWithUTF8String:INLINE_METAL_SOURCE];
 
     MTLCompileOptions* opts = [[MTLCompileOptions alloc] init];
-    opts.mathMode = MTLMathModeFast;
+    if (@available(macOS 15.0, *)) {
+        opts.mathMode = MTLMathModeFast;
+    } else {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        opts.fastMathEnabled = YES;
+#pragma clang diagnostic pop
+    }
 
     g_library = [device newLibraryWithSource:src options:opts error:&error];
     if (!g_library) {

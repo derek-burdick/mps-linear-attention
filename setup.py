@@ -32,7 +32,7 @@ def get_extensions():
     return [Extension(
         name='mps_linear_attn._C',
         sources=['mps_linear_attn/csrc/mla.mm'],
-        extra_compile_args=['-std=c++17', '-O3', '-DTORCH_EXTENSION_NAME=_C'],
+        extra_compile_args=['-std=c++20', '-O3', '-DTORCH_EXTENSION_NAME=_C'],
         extra_link_args=['-framework', 'Metal', '-framework', 'Foundation'],
     )]
 
